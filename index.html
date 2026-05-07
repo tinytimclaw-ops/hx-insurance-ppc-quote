@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Get travel insurance from Holiday Extras. Quick quote in minutes. Trusted cover for single trips and annual multi-trip policies.">
+  <title>Travel Insurance Quote | Holiday Extras</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <img src="https://d17s4kc6349e5h.cloudfront.net/holidayextras/assets/images/logos/HolidayExtras-logo-horizontal-transparent.svg"
+           alt="Holiday Extras"
+           class="logo">
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main">
+    <div class="container">
+
+      <!-- Hero Section -->
+      <div class="hero">
+        <h1 class="hero-title">Travel Insurance That Works</h1>
+        <p class="hero-subtitle">Quick quote in under 2 minutes. Trusted cover from Holiday Extras.</p>
+      </div>
+
+      <!-- Quote Form -->
+      <div class="quote-card">
+        <div class="quote-header">
+          <div class="step-indicator">
+            <span class="step active" data-step="1">1</span>
+            <span class="step" data-step="2">2</span>
+            <span class="step" data-step="3">3</span>
+            <span class="step" data-step="4">4</span>
+            <span class="step" data-step="5">5</span>
+          </div>
+        </div>
+
+        <form id="quoteForm" class="quote-form">
+
+          <!-- Step 1: Cover Type -->
+          <div class="form-step active" data-step="1">
+            <h2 class="form-title">What type of cover do you need?</h2>
+
+            <div class="cover-options">
+              <label class="cover-option">
+                <input type="radio" name="coverType" value="single" required>
+                <div class="cover-card">
+                  <div class="cover-icon">✈️</div>
+                  <h3>Single Trip</h3>
+                  <p>Perfect for one holiday</p>
+                  <div class="cover-badge">Most Popular</div>
+                </div>
+              </label>
+
+              <label class="cover-option">
+                <input type="radio" name="coverType" value="annual">
+                <div class="cover-card annual-highlight">
+                  <div class="cover-icon">🌍</div>
+                  <h3>Annual Multi-Trip</h3>
+                  <p>Better value for frequent travellers</p>
+                  <div class="cover-badge annual">Save More</div>
+                  <small class="annual-note">2+ trips? Annual costs less</small>
+                </div>
+              </label>
+            </div>
+
+            <button type="button" class="btn btn-primary" onclick="nextStep()">Continue</button>
+          </div>
+
+          <!-- Step 2: Destination -->
+          <div class="form-step" data-step="2">
+            <h2 class="form-title">Where are you travelling?</h2>
+
+            <div class="form-group">
+              <label class="form-label">Select region</label>
+              <select name="region" class="form-control" required onchange="handleRegionChange(this.value)">
+                <option value="">Choose destination...</option>
+                <option value="UK">UK only</option>
+                <option value="Europe">Europe</option>
+                <option value="ANZ">Australia & New Zealand</option>
+                <option value="Worldwide">Worldwide</option>
+              </select>
+            </div>
+
+            <div id="subQuestion" class="form-group" style="display:none;">
+              <label class="form-label" id="subQuestionLabel"></label>
+              <div class="radio-group">
+                <label class="radio-option">
+                  <input type="radio" name="subRegion" value="yes">
+                  <span>Yes</span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="subRegion" value="no">
+                  <span>No</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn btn-secondary" onclick="prevStep()">Back</button>
+              <button type="button" class="btn btn-primary" onclick="nextStep()">Continue</button>
+            </div>
+          </div>
+
+          <!-- Step 3: Dates -->
+          <div class="form-step" data-step="3">
+            <h2 class="form-title">When are you travelling?</h2>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Start date</label>
+                <input type="date" name="startDate" class="form-control" required>
+              </div>
+
+              <div class="form-group" id="endDateGroup">
+                <label class="form-label">End date</label>
+                <input type="date" name="endDate" class="form-control">
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn btn-secondary" onclick="prevStep()">Back</button>
+              <button type="button" class="btn btn-primary" onclick="nextStep()">Continue</button>
+            </div>
+          </div>
+
+          <!-- Step 4: Travellers & Cost -->
+          <div class="form-step" data-step="4">
+            <h2 class="form-title">Tell us about your trip</h2>
+
+            <div class="form-group">
+              <label class="form-label">Number of travellers</label>
+              <select name="travellerCount" class="form-control" required onchange="generateTravellerForms(this.value)">
+                <option value="">Select...</option>
+                <option value="1">1 person</option>
+                <option value="2">2 people</option>
+                <option value="3">3 people</option>
+                <option value="4">4 people</option>
+                <option value="5">5 people</option>
+                <option value="6">6 people</option>
+                <option value="7">7 people</option>
+                <option value="8">8 people</option>
+                <option value="9">9 people</option>
+              </select>
+            </div>
+
+            <div id="travellerForms"></div>
+
+            <div class="form-group">
+              <label class="form-label">Holiday cost per person</label>
+              <select name="holidayCost" class="form-control" required>
+                <option value="">Select...</option>
+                <option value="500">Up to £500</option>
+                <option value="1000">£500 - £1,000</option>
+                <option value="2500">£1,000 - £2,500</option>
+                <option value="5000">£2,500 - £5,000</option>
+                <option value="6000">£5,000 - £6,000</option>
+                <option value="7000">£6,000 - £7,000</option>
+                <option value="8000">£7,000 - £8,000</option>
+                <option value="9000">£8,000 - £9,000</option>
+                <option value="10000">£9,000 - £10,000</option>
+                <option value="20000">Over £10,000</option>
+              </select>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn btn-secondary" onclick="prevStep()">Back</button>
+              <button type="button" class="btn btn-primary" onclick="nextStep()">Continue</button>
+            </div>
+          </div>
+
+          <!-- Step 5: Medical Screening -->
+          <div class="form-step" data-step="5">
+            <h2 class="form-title">Medical screening</h2>
+
+            <div class="medical-question">
+              <p class="question-text">Has anyone travelling ever had, or are they currently experiencing:</p>
+              <ul class="medical-list">
+                <li>Active cancer treatment</li>
+                <li>Surgery or awaiting test results</li>
+                <li>Terminal illness</li>
+                <li>Addiction treatment in the last 5 years</li>
+                <li>Heart, circulatory, stroke, lung, or bowel conditions</li>
+                <li>Any cancer</li>
+                <li>Any physical or psychological condition treated in the last 2 years</li>
+              </ul>
+
+              <div class="radio-group">
+                <label class="radio-option">
+                  <input type="radio" name="medicalA" value="yes" required>
+                  <span>Yes</span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="medicalA" value="no">
+                  <span>No</span>
+                </label>
+              </div>
+            </div>
+
+            <div id="medicalB" style="display:none;">
+              <div class="medical-question">
+                <p class="question-text">Is anyone experiencing symptoms not yet diagnosed by a doctor?</p>
+                <div class="radio-group">
+                  <label class="radio-option">
+                    <input type="radio" name="medicalB" value="yes">
+                    <span>Yes</span>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="medicalB" value="no">
+                    <span>No</span>
+                  </label>
+                </div>
+                <p class="note" id="undiagnosedNote" style="display:none;">Note: Undiagnosed symptoms won't be covered under this policy.</p>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn btn-secondary" onclick="prevStep()">Back</button>
+              <button type="submit" class="btn btn-primary btn-large" id="submitBtn">
+                <span class="btn-spinner" style="display:none;">Processing...</span>
+                <span class="btn-text">Get Your Quote</span>
+              </button>
+            </div>
+          </div>
+
+        </form>
+      </div>
+
+      <!-- USPs -->
+      <div class="usps">
+        <div class="usp-item">
+          <svg class="usp-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="#542E91" stroke-width="2"/>
+          </svg>
+          <span>40+ years experience</span>
+        </div>
+        <div class="usp-item">
+          <svg class="usp-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke="#542E91" stroke-width="2"/>
+          </svg>
+          <span>24/7 claims support</span>
+        </div>
+        <div class="usp-item">
+          <svg class="usp-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M17 8l4 4m0 0l-4 4m4-4H3" stroke="#542E91" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>Instant cover</span>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Holiday Extras. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
